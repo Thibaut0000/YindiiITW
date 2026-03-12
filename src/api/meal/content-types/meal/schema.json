@@ -1,0 +1,69 @@
+{
+  "kind": "collectionType",
+  "collectionName": "meals",
+  "info": {
+    "singularName": "meal",
+    "pluralName": "meals",
+    "displayName": "Meal",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100,
+      "minLength": 4
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "price": {
+      "type": "decimal",
+      "min": 0.1,
+      "required": true
+    },
+    "discount_percentage": {
+      "type": "decimal",
+      "required": true,
+      "max": 100,
+      "min": 0
+    },
+    "store": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::store.store",
+      "inversedBy": "meals"
+    },
+    "available_to_purchase": {
+      "type": "boolean",
+      "default": true,
+      "required": false
+    },
+    "recurring_stock": {
+      "type": "integer",
+      "min": 0,
+      "default": 0
+    },
+    "meal_categories": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::meal-category.meal-category",
+      "inversedBy": "meals"
+    }
+  }
+}

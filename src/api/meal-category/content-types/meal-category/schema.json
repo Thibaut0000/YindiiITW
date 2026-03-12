@@ -1,0 +1,28 @@
+{
+  "kind": "collectionType",
+  "collectionName": "meal_categories",
+  "info": {
+    "singularName": "meal-category",
+    "pluralName": "meal-categories",
+    "displayName": "Meal Category"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "blocks"
+    },
+    "meals": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::meal.meal",
+      "mappedBy": "meal_categories"
+    }
+  }
+}
